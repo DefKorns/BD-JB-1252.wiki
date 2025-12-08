@@ -1,80 +1,21 @@
-![Project Logo](https://raw.github.com/DefKorns/BD-JB-1252/master/logo.png)
+# Home
+
+![Project
+Logo](https://raw.github.com/DefKorns/BD-JB-1252/master/logo.png)
 
 ## Overview
 
-This project provides tools and resources for building BD-J ISO images and executing native code on PS4 systems up to firmware version 12.52. It leverages the BDJ-SDK and ps4-payload-sdk for compilation.
+This project provides the tools and workflow needed to build **BD-J ISO
+images** and compile **native payloads** for PlayStation 4 systems up to
+firmware **12.52**.\
+It combines the power of the **BDJ-SDK** for Java-based BDJ compilation
+and the **ps4-payload-sdk** for native code builds.
 
----
+------------------------------------------------------------------------
 
-## Prerequisites
+## Quick Navigation
 
-Before proceeding, ensure you have the following installed on your system:
-
-- **Build tools**: `build-essential`, `libbsd-dev`, `git`, `pkg-config`
-- **Java Development Kits**: OpenJDK 8 and OpenJDK 11
-
----
-
-## Building Steps Debian/WSL
-
-### 1. Get the BDJ-SDK
-
-Clone and set up the BDJ-SDK repository:
-
-```console
-cd ~/
-sudo apt-get install build-essential libbsd-dev git pkg-config openjdk-8-jdk-headless openjdk-11-jdk-headless
-git clone --recurse-submodules https://github.com/john-tornblom/bdj-sdk
-ln -s /usr/lib/jvm/java-8-openjdk-amd64 bdj-sdk/host/jdk8
-ln -s /usr/lib/jvm/java-11-openjdk-amd64 bdj-sdk/host/jdk11
-make -C bdj-sdk/host/src/makefs_termux
-make -C bdj-sdk/host/src/makefs_termux install DESTDIR=$PWD/bdj-sdk/host
-make -C bdj-sdk/target
-```
-
-### 2. Download and Install the ps4-payload-sdk
-
-Clone the ps4-payload-sdk repository and install its dependencies:
-
-```console
-sudo apt-get update && sudo apt-get upgrade # optional
-sudo apt-get install bash clang-18 lld-18 # required
-sudo apt-get install socat cmake meson pkg-config unzip # optional
-wget https://github.com/ps4-payload-dev/sdk/releases/latest/download/ps4-payload-sdk.zip
-sudo unzip -d /opt ps4-payload-sdk.zip
-
-```
-Clone the ps4-payload-sdk repository:
-```console
-wget https://github.com/ps4-payload-dev/sdk/releases/latest/download/ps4-payload-sdk.zip
-sudo unzip -d /opt ps4-payload-sdk.zip
-export PS4_PAYLOAD_SDK=/opt/ps4-payload-sdk
-git clone https://github.com/ps4-payload-dev/sdk.git
-cd sdk
-make DESTDIR=/opt/ps4-payload-sdk install
-
-```
-
-### 3. Download DefKorns Henloader
-
-Clone the ps4-payload-sdk repository:
-
-```console
-git clone -b poops --single-branch https://github.com/DefKorns/henloader_lp.git
-```
-
-### 4. Get bdjstack.jar and rt.jar
-
-Copy `bdjstack.jar` and `rt.jar` from your PS4 system located at `/system_ex/app/NPXS20113` to the appropriate directories in your BDJ-SDK setup (`target/lib`).
-
----
-
-## Credits
-
-- **[TheFlow](https://github.com/theofficialflow)** — BD-JB documentation & native code execution sources.
-- **[hammer-83](https://github.com/hammer-83)** — PS5 Remote JAR Loader reference.
-- **[john-tornblom](https://github.com/john-tornblom)** — [BDJ-SDK](https://github.com/john-tornblom/bdj-sdk) and [ps4-payload-sdk](https://github.com/ps4-payload-dev/sdk) used for compilation.
-- **[shahrilnet, null_ptr](https://github.com/shahrilnet/remote_lua_loader)** — Lua Lapse implementation, without which BD-J Lapse was impossible.
-- **[GoldHEN](https://github.com/GoldHEN)** - henloader_lp
-- **[Gezine](https://github.com/gezine/)** - BD-JB-1250
-- **[rezbouchabou](https://github.com/rezbouchabou/)** - InitialHenloader Logo
+-   [Setup](./Setup.md)\
+-   [Building the Toolchain](./Building-the-Toolchain.md)\
+-   [Troubleshooting](./Troubleshooting.md)\
+-   [Credits](./Credits.md)
