@@ -1,6 +1,4 @@
-# BD-JB-1252
-
-![Project Logo](HenLoader/bd-metadata/logo.png)
+![Project Logo](logo.png)
 
 BD-JB for up to PS4 12.52
 
