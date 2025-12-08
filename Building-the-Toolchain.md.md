@@ -57,6 +57,12 @@ make DESTDIR=/opt/ps4-payload-sdk install
 
 ``` console
 git clone -b poops --single-branch https://github.com/DefKorns/BD-JB-1252.git
+
+export BDJSDK_HOME="/your/path/to/bdj-sdk"
+export JAVA8_HOME="/usr/lib/jvm/java-8-openjdk-amd64"
+
+echo "Your BDJSDK directory is: '$BDJSDK_HOME'"
+echo "Your JAVA8 directory is: '$JAVA8_HOME'"
 ```
 
 ------------------------------------------------------------------------
