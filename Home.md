@@ -1,8 +1,4 @@
-![Project Logo](logo.png)
-
-BD-JB for up to PS4 12.52
-
----
+![Project Logo](https://raw.github.com/DefKorns/BD-JB-1252/master/logo.png)
 
 ## Overview
 
@@ -26,6 +22,7 @@ Before proceeding, ensure you have the following installed on your system:
 Clone and set up the BDJ-SDK repository:
 
 ```console
+cd ~/
 sudo apt-get install build-essential libbsd-dev git pkg-config openjdk-8-jdk-headless openjdk-11-jdk-headless
 git clone --recurse-submodules https://github.com/john-tornblom/bdj-sdk
 ln -s /usr/lib/jvm/java-8-openjdk-amd64 bdj-sdk/host/jdk8
@@ -42,7 +39,20 @@ Clone the ps4-payload-sdk repository and install its dependencies:
 ```console
 sudo apt-get update && sudo apt-get upgrade # optional
 sudo apt-get install bash clang-18 lld-18 # required
-sudo apt-get install socat cmake meson pkg-config # optional
+sudo apt-get install socat cmake meson pkg-config unzip # optional
+wget https://github.com/ps4-payload-dev/sdk/releases/latest/download/ps4-payload-sdk.zip
+sudo unzip -d /opt ps4-payload-sdk.zip
+
+```
+Clone the ps4-payload-sdk repository:
+```console
+wget https://github.com/ps4-payload-dev/sdk/releases/latest/download/ps4-payload-sdk.zip
+sudo unzip -d /opt ps4-payload-sdk.zip
+export PS4_PAYLOAD_SDK=/opt/ps4-payload-sdk
+git clone https://github.com/ps4-payload-dev/sdk.git
+cd sdk
+make DESTDIR=/opt/ps4-payload-sdk install
+
 ```
 
 ### 3. Download DefKorns Henloader
@@ -50,7 +60,7 @@ sudo apt-get install socat cmake meson pkg-config # optional
 Clone the ps4-payload-sdk repository:
 
 ```console
-defkorns@localhost:~$ git clone -b clean-up --single-branch https://github.com/DefKorns/henloader_lp.git
+git clone -b poops --single-branch https://github.com/DefKorns/henloader_lp.git
 ```
 
 ### 4. Get bdjstack.jar and rt.jar
