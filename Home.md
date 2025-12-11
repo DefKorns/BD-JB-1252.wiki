@@ -15,7 +15,7 @@ and the **ps4-payload-sdk** for native code builds.
 
 ## Quick Navigation
 
--   [Setup](./Setup.md)\
--   [Building the Toolchain](./Building-the-Toolchain.md)\
--   [Troubleshooting](./Troubleshooting.md)\
+-   [Setup](./Setup.md)
+-   [Building the Toolchain](./Building-the-Toolchain.md)
+-   [Troubleshooting](./Troubleshooting.md)
 -   [Credits](./Credits.md)
